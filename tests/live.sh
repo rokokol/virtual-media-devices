@@ -72,14 +72,14 @@ echo "live PipeWire and v4l2loopback"
 
 ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=frequency=440:duration=2" \
   "$WORK/tone.wav" || {
-  echo "live: could not render the test tone" >&2
-  exit 1
-}
+    echo "live: could not render the test tone" >&2
+    exit 1
+  }
 ffmpeg -hide_banner -loglevel error -y -f lavfi -i "testsrc=size=320x240:rate=10:duration=2" \
   -pix_fmt yuv420p "$WORK/clip.mp4" || {
-  echo "live: could not render the test clip" >&2
-  exit 1
-}
+    echo "live: could not render the test clip" >&2
+    exit 1
+  }
 
 # A two-word name is the case a stub cannot reproduce: pactl parses the proplist itself,
 # so a name that survives the module-argument parser can still be cut at the space
